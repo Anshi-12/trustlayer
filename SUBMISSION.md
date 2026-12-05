@@ -4,7 +4,7 @@ Everything the hackathon asks for, what's already done, and what's left for you.
 
 > **Deadline: Saturday, December 5, 10:00 AM Pacific**, submitted remotely.
 > Finalists are announced online at 12:00 PM, and present in person at 1:30 PM (Boccardo Business Center, Business Building 106). Prizes at 4:00 PM.
-> You must have checked in at the venue to win prizes. Submission instructions and updates are posted in the **SJSU Fetch-a-thon ASI:One Sphere**: check it for the Devpost link.
+> You must have checked in at the venue to win prizes. Submission instructions and updates are posted in the **SJSU Fetch-a-thon ASI:One Sphere**. The only submission is through the ASI:One Submission Agent.
 
 ## 1. Requirements checklist
 
@@ -20,7 +20,6 @@ Everything the hackathon asks for, what's already done, and what's left for you.
 | Innovation Lab and hackathon badges in README | ✅ Repo README and all 4 agent READMEs | |
 | Agent names and addresses in README | ✅ | README "Agents" |
 | Demo video, 3–5 minutes | ⬜ **To do**: script in section 4 | |
-| Devpost submission | ⬜ **To do** | Section 5 |
 | ASI:One Submission Agent | ⬜ **To do** | Section 5 |
 
 **Bonus points covered:** multi-agent collaboration (4 agents + asking outside agents), interactive cards (start form, review, results with accordions), payment protocol (Stripe test mode, optional), reliability (confirmation step, retries, clear errors, two-check verification), real-world integrations (ASI:One, Tavily, Open-Meteo, Have I Been Pwned, Agentverse search).
@@ -85,9 +84,7 @@ You'll need these links:
 - **ASI:One shared chat URLs**: open a chat where you used TrustLayer → search icon in the left sidebar → **Share chat** → copy the link. Share 2–3 chats, for example the leak, fact-check and agent tests.
 - **Demo video URL**: upload to YouTube (unlisted is fine) or Google Drive (set to "Anyone with the link").
 - **Code repo URL**: from section 3.
-- **Write-up link**: your Devpost project page, or the GitHub README.
-
-**Devpost:** create the project and paste the write-up from section 6.
+- **Write-up link**: the GitHub README.
 
 **ASI:One Submission Agent** (team lead):
 1. In ASI:One, open the **Fetch-a-thon ASI:One Submission agent**.
