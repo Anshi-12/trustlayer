@@ -9,7 +9,11 @@ from .messages import CheckRequest, CheckResponse, MaskRequest, MaskResponse, Sh
 from .token_saver import shorten
 
 
-def _make_agent(name: str, seed_name: str, port: int, readme: str, description: str, online: bool) -> Agent:
+AVATARS = "https://raw.githubusercontent.com/Anshi-12/trustlayer/main/assets/avatars"
+
+
+def _make_agent(name: str, seed_name: str, port: int, readme: str, description: str, online: bool,
+                handle: str, avatar: str) -> Agent:
     seed = config.get(seed_name)
     if not seed:
         raise SystemExit(f"{seed_name} is missing. Run: python setup_env.py")
@@ -20,6 +24,8 @@ def _make_agent(name: str, seed_name: str, port: int, readme: str, description: 
         mailbox=online,
         description=description,
         readme_path=str(config.ROOT / "agent_readmes" / readme),
+        handle=handle,
+        avatar_url=f"{AVATARS}/{avatar}.png",
         handle_messages_concurrently=True,
         mark_inactive_on_shutdown=online,
     )
@@ -36,20 +42,27 @@ def build_agents(online: bool = True) -> list[Agent]:
     """
     coordinator = _make_agent(
         "TrustLayer", "COORDINATOR_SEED", 8100, "coordinator.md",
-        "Use AI on private work: hides private details, shortens prompts and checks AI answers for hallucinations.",
-        online,
+        "AI fact checker and hallucination detector. Verifies facts in AI answers with sources, hides personal "
+        "information (PII redaction), detects leaked API keys and passwords, and shortens prompts to reduce tokens.",
+        online, "trustlayer", "trustlayer",
     )
     guard = _make_agent(
         "TrustLayer Leak Guard", "LEAK_GUARD_SEED", 8101, "leak_guard.md",
-        "Hides emails, phone numbers, API keys, card numbers and SSNs in text.", online,
+        "PII redaction and API key leak detection: hides emails, phone numbers, card numbers, SSNs, API keys and "
+        "passwords, and checks passwords against known data breaches. Part of TrustLayer.",
+        online, "trustlayer-guard", "leak_guard",
     )
     saver = _make_agent(
         "TrustLayer Token Saver", "TOKEN_SAVER_SEED", 8102, "token_saver.md",
-        "Shortens prompts to use fewer tokens.", online,
+        "Prompt optimizer: shortens prompts and trims long documents to reduce tokens and LLM cost without "
+        "changing the meaning. Part of TrustLayer.",
+        online, "trustlayer-tokens", "token_saver",
     )
     checker = _make_agent(
         "TrustLayer Truth Checker", "TRUTH_CHECKER_SEED", 8103, "truth_checker.md",
-        "Checks each claim in an AI answer against a source.", online,
+        "AI fact checking and hallucination detection: checks every sentence of an AI answer against web search, "
+        "live data or your source, with quotes. Part of TrustLayer.",
+        online, "trustlayer-truth", "truth_checker",
     )
 
     guard_protocol = Protocol(name="TrustLayerLeakGuard", version="1.0.0")
