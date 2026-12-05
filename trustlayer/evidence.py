@@ -23,8 +23,13 @@ MAX_TOKENS = 4000
 Block = tuple[str, str, str]
 
 
+def _clean(value: str) -> str:
+    """Titles from the web can contain the characters the header uses."""
+    return " ".join(re.sub(r"[|\[\]]", " - ", value).split()).strip(" -") or "Untitled"
+
+
 def join_blocks(blocks: list[Block]) -> str:
-    return "\n\n".join(f"[[Source: {name} | {link}]]\n{text}" for name, link, text in blocks)
+    return "\n\n".join(f"[[Source: {_clean(name)} | {link.strip()}]]\n{text}" for name, link, text in blocks)
 
 
 def split_blocks(text: str) -> list[Block]:
