@@ -57,6 +57,14 @@ def split_sentences(text: str) -> list[str]:
     return [s for s in sentences if re.search(r"\w", s)]
 
 
+def _stem(word: str) -> str:
+    """Rough word root, so "open" also finds "opened" and "opening"."""
+    for ending in ("ing", "ed", "es", "s"):
+        if len(word) > len(ending) + 3 and word.endswith(ending):
+            return word[: -len(ending)]
+    return word
+
+
 def pick_passages(text: str, query: str, max_tokens: int) -> str:
     """Return the parts of `text` most related to `query`, in their original order."""
     if count_tokens(text) <= max_tokens:
@@ -70,8 +78,8 @@ def pick_passages(text: str, query: str, max_tokens: int) -> str:
     if current:
         chunks.append(" ".join(current))
 
-    counts = [Counter(keywords(chunk)) for chunk in chunks]
-    wanted = set(keywords(query))
+    counts = [Counter(map(_stem, keywords(chunk))) for chunk in chunks]
+    wanted = {_stem(w) for w in keywords(query)}
     rarity = {
         w: math.log(1 + len(chunks) / (1 + sum(w in c for c in counts))) for w in wanted
     }
