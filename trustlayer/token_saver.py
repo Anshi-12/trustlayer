@@ -17,12 +17,25 @@ DIRECT = 'Start with the task, such as "Summarize" or "List".'
 WORDY = "Use one short word instead of a long phrase."
 REPEAT = "You gave the length more than once. Once is enough."
 DUPLICATE = "You repeated a sentence. Say it once."
+SPOKEN = 'Cut spoken filler such as "like", "okay, so" and "I hope you get it".'
 TRIMMED = "Share only the part of a document that relates to your question."
 
 # Polite openers are only removed at the start of a sentence or after a comma.
-START = r"(?:^|(?<=[.!?,] )|(?<=\band ))"
+START = r"(?:^|(?<=[.!?,] )|(?<=\band )|(?<=\bbut ))"
 
 RULES = [
+    # Spoken filler, common in voice-typed prompts. Whole filler sentences first.
+    (r"(?:^|(?<=[.!?] ))(?:(?:so|okay|ok|well),? )*(?:quick question|i hope (?:you get it|that makes sense|this makes sense)"
+     r"|that(?:'s| is) (?:what i want|all)(?: for now)?|does that make sense|you know what i mean|i want to ask)"
+     r"\s*[.!?,]?\s*", "", SPOKEN),
+    (START + r"(?:(?:so|okay|ok|well|um+|uh+|alright|like|also|i mean|you know),\s+)+", "", SPOKEN),
+    (r"(?:^|(?<=[.!?] ))(?:so|like|and so)\s+(?=(?:what|how|if|when|where|why|this|that|i|my)\b)", "", SPOKEN),
+    (r",\s*(?:like|you know|i mean)(?=[,.!?])", "", SPOKEN),
+    (r"(?<=, )like\s+", "", SPOKEN),
+    (r"(?:(?<=\bis )|(?<=\bare )|(?<=\bwas )|(?<=\bwere ))like\s+(?=(?:too|so|super|totally)\b)", "", SPOKEN),
+    (r",\s*right(?=\?)", "", SPOKEN),
+    (r",?\s+(?:or something(?: like that)?|or stuff|and stuff)(?=[,.!?])", "", SPOKEN),
+    (r",?\s+and everything(?: else)?(?=[,.!?])", "", SPOKEN),
     (r"^\s*(?:hi|hello|hey|good (?:morning|afternoon|evening))(?: there)?\b[ ,!.]*", "", GREETING),
     (r"(?:^|(?<=[.!?]))\s*(?:thank you|thanks)(?: (?:so|very) much| a lot| in advance)*\s*[.!]*\s*(?=$|[A-Z])", " ", GREETING),
     (r"\b(?:i was (?:hoping|wondering) (?:if )?|i would (?:really )?(?:like|appreciate it if) )"

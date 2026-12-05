@@ -52,7 +52,7 @@ On our 30-sentence test (15 true, 15 false) with the real ASI:One model: **0 fal
 
 ### How tokens are saved
 
-Token Saver uses a fixed rulebook in [trustlayer/token_saver.py](trustlayer/token_saver.py). It removes greetings, filler and repeated instructions, and turns requests into direct commands. For long sources, it sends only the passages related to the question. If a number, label or word like "not" would be lost, it keeps your original prompt. It uses no AI, so saving tokens never costs tokens.
+Token Saver uses a fixed rulebook in [trustlayer/token_saver.py](trustlayer/token_saver.py). It removes greetings, filler and repeated instructions, cuts spoken filler from voice-typed prompts ("like,", "okay, so", "I hope you get it"), and turns requests into direct commands. For long sources, it sends only the passages related to the question. If a number, label or word like "not" would be lost, it keeps your original prompt. It uses no AI, so saving tokens never costs tokens.
 
 > **Before (43 words):** Hi! I was hoping you could please help me out by writing a short summary of the article below. I want the summary to be short, around 100 words, and please make sure that it is not too long. Thank you so much!
 >

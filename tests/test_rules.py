@@ -65,8 +65,24 @@ def test_leaves_real_questions_alone():
         "List just the names.",
         "How do I please my boss?",
         "Did this actually happen?",
+        "Do you like this song?",
+        "Is it like a cat or more like a dog?",
+        "What does it look like?",
     ]:
         assert shorten_question(q) == (q, [])
+    assert shorten_question("So what is a prime number?")[0] == "What is a prime number?"
+
+
+def test_cuts_spoken_filler():
+    q = ("So, quick question. Like, okay, so how do I reset my router, you know? "
+         "It is like too slow, right? I hope you get it.")
+    short, tips = shorten_question(q)
+    assert short == "How do I reset my router? It is too slow?"
+    assert any("spoken filler" in t for t in tips)
+    # A number or "not" still blocks any rewrite that would lose it.
+    keep = "So, quick question. Like, why is port 8080 not open, you know?"
+    short, _ = shorten_question(keep)
+    assert "8080" in short and "not" in short
 
 
 def test_source_trimming():
