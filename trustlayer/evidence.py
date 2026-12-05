@@ -99,6 +99,10 @@ def find_place(text: str) -> str:
     return ""
 
 
+def _f(celsius: float) -> float:
+    return round(celsius * 9 / 5 + 32, 1)
+
+
 def _temps(celsius: float) -> str:
     return f"{round(celsius)}°C ({round(celsius * 9 / 5 + 32)}°F)"
 
@@ -119,7 +123,7 @@ async def live_weather(question: str, answer: str) -> list[Block]:
             spot = spots[0]
             params = {
                 "latitude": spot["latitude"], "longitude": spot["longitude"], "timezone": "auto", "forecast_days": 3,
-                "current": "temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,precipitation",
+                "current": "temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,precipitation",
                 "daily": "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max",
             }
             data = (await client.get("https://api.open-meteo.com/v1/forecast", params=params)).raise_for_status().json()
@@ -134,6 +138,10 @@ async def live_weather(question: str, answer: str) -> list[Block]:
         f"Humidity: {now['relative_humidity_2m']}%.",
         f"Wind: {round(now['wind_speed_10m'])} km/h ({round(now['wind_speed_10m'] / 1.609)} mph).",
         f"Precipitation now: {now['precipitation']} mm.",
+        # Exact readings, so precise answers from other agents can be matched too.
+        f"Exact readings now: temperature {now['temperature_2m']}°C ({_f(now['temperature_2m'])}°F), "
+        f"feels like {now['apparent_temperature']}°C ({_f(now['apparent_temperature'])}°F), "
+        f"humidity {now['relative_humidity_2m']}%, wind {now['wind_speed_10m']} km/h ({round(now['wind_speed_10m'] / 1.609, 1)} mph).",
     ]
     for i, day in enumerate(["Today", "Tomorrow", "The day after tomorrow"]):
         lines.append(
